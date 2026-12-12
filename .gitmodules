@@ -1,0 +1,3 @@
+[submodule "external/adps"]
+	path = external/adps
+	url = https://github.com/utcsilab/ambient-diffusion-mri.git

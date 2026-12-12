@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stopmri"
+version = "1.0.0"
+description = "When to Stop Scanning: reconstruction-guided adaptive MRI acquisition"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Carlo Schreiber" }, { name = "Karanpartap Singh" }, { name = "Ehsan Adeli" }]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "h5py>=3.9",
+    "scikit-image>=0.21",
+    "sigpy==0.1.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "matplotlib"]
+
+[project.urls]
+Homepage = "https://when-to-stop-scanning.github.io/"
+Repository = "https://github.com/when-to-stop-scanning/stopmri"
+
+[project.scripts]
+stopmri-run = "stopmri.cli.run:main"
+stopmri-evaluate = "stopmri.cli.evaluate:main"
+
+[tool.setuptools.packages.find]
+include = ["stopmri*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
